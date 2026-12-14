@@ -2,14 +2,14 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { isAntevesperaDeNatal, isDiaDeNatal, isVesperaDeNatal } from "@/utils/contador";
-import { deveCairNoEasterEgg } from "@/hooks/useMaldicao";
-import { ROTA_AQUI_NAO_EXISTE_NATAL, ROTA_INICIO, ROTA_NATAL } from "@/utils/rotas";
+import { sortearRotaDaVirada } from "@/hooks/useMaldicao";
+import { ROTA_INICIO, ROTA_NATAL } from "@/utils/rotas";
 
 /**
  * Acompanha a meia-noite com o site aberto, em qualquer tela:
  * - 23 → 24: vai para o show do Roberto Carlos.
- * - 24 → 25: vai para o vídeo secreto se estiver amaldiçoado (ou com 1/10 % de chance);
- *            senão continua no Roberto Carlos.
+ * - 24 → 25: vai para o vídeo da maldição (sempre, se amaldiçoado; senão 1/10)
+ *            ou para o Noite Feliz (9/10).
  */
 export function useViradaDoNatal() {
     const router = useRouter();
@@ -31,11 +31,7 @@ export function useViradaDoNatal() {
                 // a página inicial já redireciona sozinha quando o contador zera
                 if (rota !== ROTA_INICIO && rota !== ROTA_NATAL) router.push(ROTA_NATAL);
             } else if (isVesperaDeNatal(anterior) && isDiaDeNatal(agora)) {
-                if (deveCairNoEasterEgg()) {
-                    router.push(ROTA_AQUI_NAO_EXISTE_NATAL);
-                } else if (rota !== ROTA_NATAL) {
-                    router.push(ROTA_NATAL);
-                }
+                router.push(sortearRotaDaVirada());
             }
 
             anterior = agora;

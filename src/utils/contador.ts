@@ -1,11 +1,15 @@
 import { Timer, TimeUntilChristmas } from "@/types/timer";
 
+/**
+ * Tempo até a meia-noite do dia 24 para o 25. Retorna `null` só no próprio dia 25;
+ * na véspera ainda conta (quem decide se mostra o contador ou o show é a página inicial).
+ */
 function getTimeUntilChristmas(): TimeUntilChristmas {
     const now = new Date();
     const currentYear = now.getFullYear();
     const christmasDate = new Date(currentYear, 11, 25, 0, 0, 0);
 
-    if (isChristmas()) return null;
+    if (isDiaDeNatal(now)) return null;
 
     if (now > christmasDate) {
         christmasDate.setFullYear(currentYear + 1);

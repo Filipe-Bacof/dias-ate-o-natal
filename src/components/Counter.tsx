@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { Timer } from "@/types/timer";
 import { getTextColorClass } from "@/utils/colors";
 import { formatTimeLeft } from "@/utils/contador";
-import { ativarMaldicao } from "@/hooks/useMaldicao";
+import { ativarMaldicao, AVISO_MALDICAO } from "@/hooks/useMaldicao";
 import { ROTA_AQUI_NAO_EXISTE_NATAL } from "@/utils/rotas";
 import Neve from "./Neve";
 import BotaoTema from "./BotaoTema";
@@ -26,6 +26,7 @@ export default function Counter ({timeLeft}: CounterProps) {
 
     useEffect(() => {
         console.log("🎄 AQUI NÃO EXISTE NATAL! clique 5 vezes na tela do contador...");
+        console.warn(AVISO_MALDICAO);
     }, []);
 
     const handleClick = () => {

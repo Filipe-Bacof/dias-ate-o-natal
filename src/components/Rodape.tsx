@@ -1,7 +1,8 @@
 'use client';
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { removerMaldicao, useMaldicao } from "@/hooks/useMaldicao";
+import { AVISO_MALDICAO, removerMaldicao, useMaldicao } from "@/hooks/useMaldicao";
+import { useSomDoVideo } from "@/hooks/useSomDoVideo";
 import { ROTA_AQUI_NAO_EXISTE_NATAL, ROTA_INICIO, ROTA_NATAL } from "@/utils/rotas";
 
 const estiloBotao = `pointer-events-auto whitespace-nowrap rounded-full px-6 py-3 text-base font-semibold
@@ -12,9 +13,11 @@ export default function Rodape() {
     const pathname = usePathname();
     const router = useRouter();
     const amaldicoado = useMaldicao();
+    const { precisaAtivarSom, ativarSom } = useSomDoVideo();
 
     const noContador = pathname === ROTA_INICIO;
-    if (!noContador && !amaldicoado) return null;
+    const mostrarAtivarSom = !noContador && precisaAtivarSom && ativarSom !== null;
+    if (!noContador && !amaldicoado && !mostrarAtivarSom) return null;
 
     const handleRemoverMaldicao = () => {
         removerMaldicao();
@@ -38,15 +41,41 @@ export default function Rodape() {
                     Imagine que hoje é o natal 🎄
                 </Link>
             )}
-            {amaldicoado && (
+            {mostrarAtivarSom && (
                 <button
                     type="button"
-                    onClick={handleRemoverMaldicao}
-                    className={`${estiloBotao} cursor-pointer bg-zinc-900 text-white shadow-black/40 ring-purple-500/60
-                        hover:bg-zinc-800 focus-visible:ring-purple-400`}
+                    onClick={ativarSom}
+                    className={`${estiloBotao} cursor-pointer bg-green-600 text-white shadow-green-900/40 ring-white/30
+                        hover:bg-green-500 focus-visible:ring-amber-400`}
                 >
-                    Remover maldição 🧿
+                    Ativar som 🔊
                 </button>
+            )}
+            {amaldicoado && (
+                <span className="group relative pointer-events-auto">
+                    <button
+                        type="button"
+                        onClick={handleRemoverMaldicao}
+                        aria-describedby="aviso-maldicao"
+                        className={`${estiloBotao} cursor-pointer bg-zinc-900 text-white shadow-black/40 ring-purple-500/60
+                            hover:bg-zinc-800 focus-visible:ring-purple-400`}
+                    >
+                        Remover maldição 🧿
+                    </button>
+                    <span
+                        id="aviso-maldicao"
+                        role="tooltip"
+                        className={
+                            `pointer-events-none absolute bottom-full left-1/2 mb-3 w-72 -translate-x-1/2 rounded-xl
+                            bg-zinc-900 px-4 py-3 text-center text-sm font-medium text-white shadow-xl ring-1 ring-purple-500/60
+                            opacity-0 translate-y-1 transition group-hover:opacity-100 group-hover:translate-y-0
+                            group-focus-within:opacity-100 group-focus-within:translate-y-0`
+                        }
+                    >
+                        {AVISO_MALDICAO}
+                        <span aria-hidden className="absolute left-1/2 top-full -translate-x-1/2 border-8 border-transparent border-t-zinc-900" />
+                    </span>
+                </span>
             )}
         </footer>
     );

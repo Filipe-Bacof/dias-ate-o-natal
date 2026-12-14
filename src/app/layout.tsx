@@ -4,6 +4,7 @@ import "./globals.css";
 import { isChristmas } from "../utils/contador";
 import Rodape from "@/components/Rodape";
 import ViradaDoNatal from "@/components/ViradaDoNatal";
+import ModalVespera from "@/components/ModalVespera";
 
 const inter = Inter({ subsets: ["latin"] });
 const natalina = Mountains_of_Christmas({
@@ -29,8 +30,7 @@ export default function RootLayout({
   return (
     <html lang="pt-br" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
-      </head>
+        <script dangerouslySetInnerHTML={{ __html: scriptTema }} />      </head>
       <body
         className={
           `${inter.className} ${natalina.variable} antialiased flex items-center justify-center h-screen
@@ -40,6 +40,7 @@ export default function RootLayout({
         {children}
         <Rodape />
         <ViradaDoNatal />
+        <ModalVespera />
       </body>
     </html>
   );

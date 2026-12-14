@@ -1,11 +1,16 @@
 'use client';
 import { useSyncExternalStore } from "react";
+import { ROTA_AQUI_NAO_EXISTE_NATAL, ROTA_NOITE_FELIZ } from "@/utils/rotas";
 
 const CHAVE = "maldicao-natal";
 const EVENTO = "maldicao-natal-change";
 
-/** Chance de cair no vídeo secreto na virada do dia 24 para o 25 sem estar amaldiçoado (1/10 %). */
-export const CHANCE_EASTER_EGG = 0.001;
+/** Chance de cair no vídeo da maldição na virada do dia 24 para o 25 sem estar amaldiçoado (1/10). */
+export const CHANCE_EASTER_EGG = 0.1;
+
+export const AVISO_MALDICAO =
+    "⚠️ Cuidado: na virada do dia 24 para o 25 existe 1/10 de chance de abrir o vídeo da maldição... " +
+    "e se a maldição estiver ativa, a chance vira 100%!";
 
 export function isMaldicaoAtiva(): boolean {
     try {
@@ -29,9 +34,14 @@ function setMaldicao(ativa: boolean) {
 export const ativarMaldicao = () => setMaldicao(true);
 export const removerMaldicao = () => setMaldicao(false);
 
-/** Na virada do dia 24 para o 25: 100% se amaldiçoado, senão 1/10 %. */
-export function deveCairNoEasterEgg(): boolean {
-    return isMaldicaoAtiva() || Math.random() < CHANCE_EASTER_EGG;
+/**
+ * Vídeo da virada do dia 24 para o 25:
+ * amaldiçoado = sempre o da maldição; senão 1/10 maldição e 9/10 Noite Feliz.
+ */
+export function sortearRotaDaVirada(): string {
+    return isMaldicaoAtiva() || Math.random() < CHANCE_EASTER_EGG
+        ? ROTA_AQUI_NAO_EXISTE_NATAL
+        : ROTA_NOITE_FELIZ;
 }
 
 function subscribe(callback: () => void) {
