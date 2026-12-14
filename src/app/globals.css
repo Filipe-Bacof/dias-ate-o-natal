@@ -1,1 +1,32 @@
 @import "tailwindcss";
+
+/* tema escuro controlado pela classe .dark no <html> (ver layout.tsx) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* fonte natalina carregada via next/font no layout -> classe utilitária font-natalina */
+@theme inline {
+  --font-natalina: var(--font-mountains-of-christmas);
+}
+
+@keyframes neve-caindo {
+  from { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  to   { transform: translate3d(var(--deriva, 0px), 110vh, 0) rotate(360deg); }
+}
+
+@keyframes pisca-pisca {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50%      { opacity: 0.35; filter: brightness(0.8); }
+}
+
+.floco {
+  animation: neve-caindo linear infinite;
+}
+
+.lampada {
+  animation: pisca-pisca 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floco { display: none; }
+  .lampada { animation: none; }
+}
